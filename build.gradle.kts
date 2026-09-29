@@ -11,6 +11,15 @@ repositories {
     mavenCentral()
 }
 
+gradlePlugin {
+    plugins {
+        create("iridiumDev") {
+            id = "iridium.dev"
+            implementationClass = "cc.asylum.iridium.conventions.IridiumDevPlugin"
+        }
+    }
+}
+
 publishing {
     repositories {
         maven {
