@@ -1,0 +1,22 @@
+plugins {
+    `kotlin-dsl`
+    `maven-publish`
+}
+
+group = "cc.asylum"
+version = providers.gradleProperty("releaseVersion").getOrElse("0.0.1")
+
+repositories {
+    gradlePluginPortal()
+    mavenCentral()
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "releases"
+            url = uri("https://maven.iridium4j.io/releases")
+            credentials(PasswordCredentials::class)
+        }
+    }
+}
