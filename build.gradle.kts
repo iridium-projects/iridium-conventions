@@ -17,6 +17,10 @@ gradlePlugin {
             id = "iridium.dev"
             implementationClass = "cc.asylum.iridium.conventions.IridiumDevPlugin"
         }
+        create("iridiumTest") {
+            id = "iridium.test"
+            implementationClass = "cc.asylum.iridium.conventions.IridiumTestPlugin"
+        }
     }
 }
 

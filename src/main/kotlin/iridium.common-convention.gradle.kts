@@ -29,6 +29,4 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.add("-parameters")
 }
 
-tasks.withType<Test>().configureEach {
-    useJUnitPlatform()
-}
+

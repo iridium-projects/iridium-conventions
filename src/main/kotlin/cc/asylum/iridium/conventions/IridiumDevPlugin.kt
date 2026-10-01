@@ -19,6 +19,9 @@ class IridiumDevPlugin : Plugin<Settings> {
         if (sibling.resolve("settings.gradle.kts").isFile || sibling.resolve("settings.gradle").isFile) {
             dev.from(sibling)
         }
+        settings.gradle.projectsLoaded {
+            rootProject.extensions.add("iridiumDev", dev)
+        }
     }
 
     private fun isDisabled(settings: Settings): Boolean {
