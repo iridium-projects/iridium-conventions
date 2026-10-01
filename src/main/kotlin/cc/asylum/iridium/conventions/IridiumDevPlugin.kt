@@ -6,7 +6,7 @@ import java.util.Properties
 
 class IridiumDevPlugin : Plugin<Settings> {
     override fun apply(settings: Settings) {
-        val dev = settings.extensions.create("iridiumDev", IridiumDevExtension::class.java)
+        val dev = settings.extensions.create("iridiumDev", IridiumDevExtension::class.java, settings)
         if (isDisabled(settings)) {
             return
         }

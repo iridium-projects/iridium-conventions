@@ -2,9 +2,8 @@ package cc.asylum.iridium.conventions
 
 import org.gradle.api.initialization.Settings
 import java.io.File
-import javax.inject.Inject
 
-abstract class IridiumDevExtension @Inject constructor(
+open class IridiumDevExtension(
     private val settings: Settings,
 ) {
     private val included = mutableSetOf<File>()
