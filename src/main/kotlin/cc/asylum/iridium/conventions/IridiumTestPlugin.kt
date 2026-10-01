@@ -16,6 +16,7 @@ class IridiumTestPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply("java")
         project.pluginManager.apply("jacoco")
+        project.repositories.mavenCentral()
         project.extensions.getByType(org.gradle.testing.jacoco.plugins.JacocoPluginExtension::class.java).toolVersion = "0.8.15"
 
         project.dependencies {
@@ -38,9 +39,11 @@ class IridiumTestPlugin : Plugin<Project> {
                 project.tasks.register("covered") {
                     group = LifecycleBasePlugin.VERIFICATION_GROUP
                     description = "Line coverage across all modules."
+
                     dependsOn(tested.map { it.tasks.named("jacocoTestReport") })
                     val reports = tested.map { it.layout.buildDirectory.file("reports/jacoco/test/jacocoTestReport.xml") }
                     val badge = project.layout.projectDirectory.file("img/coverage.json")
+
                     inputs.files(reports)
                     outputs.file(badge)
                     doLast {

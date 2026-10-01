@@ -43,6 +43,7 @@ class IridiumDevPlugin : Plugin<Settings> {
             .orElse("")
             .get()
             .trim()
+
         val spec = explicit.ifEmpty {
             val props = localProperties(settings)
             sequenceOf("iridium.dev.path", "iridium.framework.path")
@@ -50,9 +51,11 @@ class IridiumDevPlugin : Plugin<Settings> {
                 .firstOrNull()
                 .orEmpty()
         }
+
         if (spec.isEmpty()) {
             return emptyList()
         }
+
         return spec.split(',').map { it.trim() }.filter { it.isNotEmpty() }
     }
 
@@ -62,6 +65,7 @@ class IridiumDevPlugin : Plugin<Settings> {
         if (local.isFile) {
             local.reader().use { props.load(it) }
         }
+
         return props
     }
 }
