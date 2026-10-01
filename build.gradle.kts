@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "cc.asylum"
-version = providers.gradleProperty("releaseVersion").getOrElse("0.0.2")
+version = providers.gradleProperty("releaseVersion").getOrElse("0.0.3")
 
 repositories {
     gradlePluginPortal()
