@@ -35,7 +35,9 @@ class IridiumTestPlugin : Plugin<Project> {
 
         if (project == project.rootProject) {
             project.gradle.projectsEvaluated {
-                val tested = project.subprojects.filter { it.plugins.hasPlugin(JavaPlugin::class.java) && it.file("src/test").isDirectory }
+                val tested = (listOf(project) + project.subprojects)
+                    .filter { it.plugins.hasPlugin(JavaPlugin::class.java) && it.file("src/test").isDirectory }
+                    .distinct()
                 project.tasks.register("covered") {
                     group = LifecycleBasePlugin.VERIFICATION_GROUP
                     description = "Line coverage across all modules."
@@ -47,6 +49,7 @@ class IridiumTestPlugin : Plugin<Project> {
                     inputs.files(reports)
                     outputs.file(badge)
                     doLast {
+                        badge.asFile.parentFile.mkdirs()
                         badge.asFile.writeText(CoverageBadge.of(reports.map { it.get().asFile }))
                     }
                 }
