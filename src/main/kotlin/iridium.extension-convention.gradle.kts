@@ -3,7 +3,9 @@ plugins {
     `maven-publish`
 }
 
-version = providers.gradleProperty("releaseVersion").getOrElse("0.0.1")
+val releaseVersion = providers.gradleProperty("releaseVersion").getOrElse("0.0.1")
+
+version = releaseVersion
 
 java {
     withSourcesJar()
@@ -28,8 +30,14 @@ publishing {
     }
     repositories {
         maven {
-            name = "releases"
-            url = uri("https://maven.iridium4j.io/releases")
+            name = "nexus"
+            url = uri(
+                if (releaseVersion.endsWith("-SNAPSHOT")) {
+                    "https://nexus.int.yyuh.de/repository/maven-snapshots"
+                } else {
+                    "https://nexus.int.yyuh.de/repository/maven-releases"
+                },
+            )
             credentials(PasswordCredentials::class)
         }
     }
