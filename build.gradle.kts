@@ -9,12 +9,6 @@ version = releaseVersion
 
 repositories {
     gradlePluginPortal()
-    maven {
-        url = uri("https://nexus.int.yyuh.de/repository/maven-public")
-    }
-    maven {
-        url = uri("https://nexus.int.yyuh.de/repository/maven-snapshots")
-    }
     mavenCentral()
 }
 
