@@ -20,6 +20,7 @@ dependencies {
     add("annotationProcessor", libs.findLibrary("iridium-core").get())
     add("annotationProcessor", libs.findLibrary("iridium-web").get())
     add("annotationProcessor", libs.findLibrary("iridium-config").get())
+    add("annotationProcessor", libs.findLibrary("iridium-ws").get())
 }
 
 publishing {
